@@ -865,6 +865,22 @@ static std::string none{"none"};
 #define GREY300 wxColour(238,238,238)
 #define GREY200 wxColour(248,248,248)
 
+// A wxPanel that only holds static text or acts as a spacer, a divider or a
+// layout wrapper. Such a panel must never be a Tab stop: it has no name, no
+// focus indicator and nothing to activate. wxPanel accepts focus for itself
+// whenever it has no focusable children (wxControlContainerBase::AcceptsFocus),
+// and wxNavigationEnabled overrides AcceptsFocusFromKeyboard() in a way that
+// ignores wxWindow::DisableFocusFromKeyboard(), so overriding the three
+// AcceptsFocus...() methods is the only way to take it out of the Tab order.
+class DecorativePanel : public wxPanel
+{
+public:
+    using wxPanel::wxPanel;
+
+    bool AcceptsFocus() const override { return false; }
+    bool AcceptsFocusRecursively() const override { return false; }
+    bool AcceptsFocusFromKeyboard() const override { return false; }
+};
 
 UnsavedChangesDialog::UnsavedChangesDialog(const wxString &caption, const wxString &header, const std::string &app_config_key, int act_buttons)
     : DPIDialog(static_cast<wxWindow *>(wxGetApp().mainframe),
@@ -922,8 +938,12 @@ inline int UnsavedChangesDialog::ShowModal()
         return 0;
     }
     int r = DPIDialog::ShowModal();
-    if (r != wxID_CANCEL && dynamic_cast<::CheckBox*>(FindWindowById(wxID_APPLY))->GetValue()) {
-        wxGetApp().app_config->set(choise_key, std::to_string(int(m_exit_action)));
+    if (r != wxID_CANCEL) {
+        // Search our own children only: an unparented FindWindowById() searches
+        // every window in the application, and the result may not be a CheckBox.
+        auto *checkbox = dynamic_cast<::CheckBox *>(FindWindowById(wxID_APPLY, this));
+        if (checkbox && checkbox->GetValue())
+            wxGetApp().app_config->set(choise_key, std::to_string(int(m_exit_action)));
     }
     return r;
 }
@@ -989,7 +1009,7 @@ void UnsavedChangesDialog::build(Preset::Type type, PresetCollection *dependent_
 
     wxBoxSizer *m_sizer_main = new wxBoxSizer(wxVERTICAL);
 
-    m_top_line = new wxPanel(this, wxID_ANY, wxDefaultPosition, wxSize(-1, 1), wxTAB_TRAVERSAL);
+    m_top_line = new DecorativePanel(this, wxID_ANY, wxDefaultPosition, wxSize(-1, 1), wxTAB_TRAVERSAL);
     m_top_line->SetBackgroundColour(wxColour(166, 169, 170));
 
     m_sizer_main->Add(m_top_line, 0, wxEXPAND, 0);
@@ -1008,6 +1028,7 @@ void UnsavedChangesDialog::build(Preset::Type type, PresetCollection *dependent_
     m_panel_tab->SetBackgroundColour(wxColour("#D9D9D9"));
     wxBoxSizer *m_sizer_tab = new wxBoxSizer(wxVERTICAL);
 
+    // Not a DecorativePanel: the header holds the tick-all checkboxes.
     m_table_top = new wxPanel(m_panel_tab, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxTAB_TRAVERSAL);
     m_table_top->SetBackgroundColour(wxColour("#D9D9D9"));
 
@@ -1044,11 +1065,13 @@ void UnsavedChangesDialog::build(Preset::Type type, PresetCollection *dependent_
 
     auto add_title = [this, m_sizer_top, params, &add_header_check](const wxString &label, bool highlight, int column) {
         // The first separator keeps its default width, except in the sync dialog, which aligns its header with the rows.
-        auto separator = new wxPanel(m_table_top, wxID_ANY, wxDefaultPosition, !params && m_sizer_top->GetItemCount() == 1 ? wxDefaultSize : wxSize(1, -1), wxTAB_TRAVERSAL);
+        auto separator = new DecorativePanel(m_table_top, wxID_ANY, wxDefaultPosition, !params && m_sizer_top->GetItemCount() == 1 ? wxDefaultSize : wxSize(1, -1), wxTAB_TRAVERSAL);
         separator->SetBackgroundColour(wxColour(172, 172, 172));
         m_sizer_top->Add(separator, 0, wxBOTTOM | wxEXPAND | wxTOP, 2);
 
-        auto panel   = new wxPanel(m_table_top, wxID_ANY, wxDefaultPosition, wxSize(m_value_width, -1), wxTAB_TRAVERSAL);
+        // A title without a tick-all box holds only text, so it must not be a Tab stop.
+        wxPanel *panel = column >= 0 ? new wxPanel(m_table_top, wxID_ANY, wxDefaultPosition, wxSize(m_value_width, -1), wxTAB_TRAVERSAL) :
+                                       new DecorativePanel(m_table_top, wxID_ANY, wxDefaultPosition, wxSize(m_value_width, -1), wxTAB_TRAVERSAL);
         auto sizer_v = new wxBoxSizer(wxVERTICAL);
         auto sizer_h = new wxBoxSizer(wxHORIZONTAL);
         if (column >= 0)
@@ -1076,7 +1099,7 @@ void UnsavedChangesDialog::build(Preset::Type type, PresetCollection *dependent_
 
     if (scrollbar_w > 0) {
         // Extend the header over the scrollbar so New Value lines up with its rows.
-        auto title_block_gutter = new wxPanel(m_table_top, wxID_ANY, wxDefaultPosition, wxSize(1, -1), wxTAB_TRAVERSAL);
+        auto title_block_gutter = new DecorativePanel(m_table_top, wxID_ANY, wxDefaultPosition, wxSize(1, -1), wxTAB_TRAVERSAL);
         title_block_gutter->SetBackgroundColour(wxColour(172, 172, 172));
         m_sizer_top->Add(title_block_gutter, 0, wxBOTTOM | wxEXPAND | wxTOP, 2);
         m_sizer_top->AddSpacer(scrollbar_w - 1);
@@ -1111,6 +1134,9 @@ void UnsavedChangesDialog::build(Preset::Type type, PresetCollection *dependent_
 
     auto checkbox_sizer = new wxBoxSizer(wxHORIZONTAL);
     auto checkbox       = new ::CheckBox(this, wxID_APPLY);
+    // The visible label is a sibling wxStaticText, not a label attached to the
+    // checkbox, so the accessible name has to be set explicitly.
+    checkbox->SetName(_L("Remember my choice."));
     checkbox_sizer->Add(checkbox, 0, wxALL | wxALIGN_CENTER, FromDIP(2));
 
     auto checkbox_text = new wxStaticText(this, wxID_ANY, _L("Remember my choice."), wxDefaultPosition, wxDefaultSize, 0);
@@ -1270,6 +1296,12 @@ void UnsavedChangesDialog::build(Preset::Type type, PresetCollection *dependent_
     Layout();
     Fit();
     // Centre(wxBOTH);
+
+    // Without this, wxSetFocusToChild() gives the initial focus to the first
+    // focusable child, which is the diff table (and used to be the decorative
+    // top line). Start on the confirming action button instead.
+    if (Button *first_btn = m_transfer_btn ? m_transfer_btn : m_discard_btn ? m_discard_btn : m_save_btn)
+        first_btn->SetFocus();
 }
 
 void UnsavedChangesDialog::show_info_line(Action action, std::string preset_name)
@@ -1539,7 +1571,7 @@ void UnsavedChangesDialog::update_list(SyncExtruderParams *params)
     auto label_width = [params](int width) { return params ? wxDefaultCoord : width; };
 
     auto make_value_col = [&](wxWindow *parent, wxString value, bool modified, bool may_clip) {
-        auto panel = new wxPanel(parent, wxID_ANY, wxDefaultPosition, wxSize(UNSAVE_CHANGE_DIALOG_VALUE_WIDTH, -1), wxTAB_TRAVERSAL);
+        auto panel = new DecorativePanel(parent, wxID_ANY, wxDefaultPosition, wxSize(UNSAVE_CHANGE_DIALOG_VALUE_WIDTH, -1), wxTAB_TRAVERSAL);
         auto sizer = new wxBoxSizer(wxVERTICAL);
         // Before flattening, so g-code newlines survive in the tooltip.
         const wxString tooltip = (may_clip && value_clips(value)) ? value_tooltip(value) : wxString();
@@ -1597,6 +1629,8 @@ void UnsavedChangesDialog::update_list(SyncExtruderParams *params)
     auto emit_group = [&](const wxString &group_name) {
         auto panel = new wxWindow(m_scrolledWindow, -1, wxDefaultPosition, wxSize(-1, UNSAVE_CHANGE_DIALOG_ITEM_HEIGHT));
         panel->SetBackgroundColour(GREY200);
+        // The row itself has nothing to activate; its checkbox is the Tab stop.
+        panel->DisableFocusFromKeyboard();
         auto sizer = new wxBoxSizer(wxHORIZONTAL);
         auto panel_left = new wxPanel(panel, wxID_ANY, wxDefaultPosition, wxSize(m_first_value_width, -1), wxTAB_TRAVERSAL);
         panel_left->SetBackgroundColour(GREY200);
@@ -1616,6 +1650,8 @@ void UnsavedChangesDialog::update_list(SyncExtruderParams *params)
     auto emit_option = [&](const PresetItem &data, size_t type_all, size_t category_all, size_t group_all) {
         auto panel = new wxWindow(m_scrolledWindow, -1, wxDefaultPosition, wxSize(-1, UNSAVE_CHANGE_DIALOG_ITEM_HEIGHT));
         panel->SetBackgroundColour(GREY200);
+        // See emit_group.
+        panel->DisableFocusFromKeyboard();
         auto sizer = new wxBoxSizer(wxHORIZONTAL);
 
         auto panel_left = new wxPanel(panel, wxID_ANY, wxDefaultPosition, wxSize(m_first_value_width, -1), wxTAB_TRAVERSAL);
