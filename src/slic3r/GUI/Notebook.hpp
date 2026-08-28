@@ -64,6 +64,7 @@ public:
         return n < m_pageIcons.size() ? m_pageIcons[n] : empty;
     }
     wxWindow* GetPageButton(size_t n) const; // ORCA
+    wxWindow* GetSelectedPageButton() const; // ORCA
     wxFlexGridSizer* GetBtnsSizer(){return m_buttons_sizer;}; // ORCA
     // ORCA: button of the currently selected page, the landing target for keyboard pane navigation
     wxWindow* GetSelectedButton() const;
