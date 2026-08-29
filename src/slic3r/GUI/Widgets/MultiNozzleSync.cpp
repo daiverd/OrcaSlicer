@@ -675,7 +675,7 @@ NozzleListTable::NozzleListTable(wxWindow* parent) : wxPanel(parent,wxID_ANY,wxD
     // CreateWebView owns the shared "wx" script bridge and never returns null (it substitutes a
     // placeholder view when no backend is available). It registers the bridge deferred on
     // macOS/Linux, so the page is loaded only after the Bind below and behind that registration.
-    m_web_view = WebView::CreateWebView(this, wxEmptyString);
+    m_web_view = WebView::CreateWebView(this, wxEmptyString, _L("Nozzle Selection"));
     m_web_view->EnableContextMenu(false);
 
     auto sizer = new wxBoxSizer(wxVERTICAL);
