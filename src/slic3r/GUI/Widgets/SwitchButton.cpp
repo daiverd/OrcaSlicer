@@ -118,6 +118,11 @@ bool SwitchButton::MSWCommand(WXUINT param, WXWORD id)
     // See CheckBox::MSWCommand.
     return param == BN_DBLCLK || wxBitmapToggleButton::MSWCommand(param, id);
 }
+
+WXLRESULT SwitchButton::MSWWindowProc(WXUINT nMsg, WXWPARAM wParam, WXLPARAM lParam)
+{
+    return msw_claim_arrow_keys(nMsg, wParam, wxBitmapToggleButton::MSWWindowProc(nMsg, wParam, lParam));
+}
 #endif
 
 void SwitchButton::Rescale()

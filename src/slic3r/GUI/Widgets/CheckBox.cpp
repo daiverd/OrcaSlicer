@@ -101,6 +101,11 @@ bool CheckBox::MSWCommand(WXUINT param, WXWORD id)
     return param == BN_DBLCLK || wxBitmapToggleButton::MSWCommand(param, id);
 }
 
+WXLRESULT CheckBox::MSWWindowProc(WXUINT nMsg, WXWPARAM wParam, WXLPARAM lParam)
+{
+    return msw_claim_arrow_keys(nMsg, wParam, wxBitmapToggleButton::MSWWindowProc(nMsg, wParam, lParam));
+}
+
 #endif
 
 

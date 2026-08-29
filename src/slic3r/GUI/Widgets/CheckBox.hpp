@@ -30,6 +30,8 @@ protected:
 #ifdef __WXMSW__
     virtual State GetNormalState() const wxOVERRIDE;
     virtual bool MSWCommand(WXUINT param, WXWORD id) wxOVERRIDE;
+
+    WXLRESULT MSWWindowProc(WXUINT nMsg, WXWPARAM wParam, WXLPARAM lParam) override;
 #endif
     
 #ifdef __WXOSX__
