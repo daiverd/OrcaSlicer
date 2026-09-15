@@ -41,6 +41,12 @@ else ()
     set(_wx_precomp ON)
 endif ()
 
+# ORCA: accessibility patches to the pinned wxWidgets source, applied on every platform.
+set(_wx_patch_command
+    ${GIT_EXECUTABLE} apply --verbose --ignore-space-change --whitespace=fix
+            ${CMAKE_CURRENT_LIST_DIR}/0005-accessible-iolewindow.patch
+)
+
 orcaslicer_add_cmake_project(
     wxWidgets
     GIT_REPOSITORY "https://github.com/OrcaSlicer/Orca-deps-wxWidgets"
@@ -49,6 +55,7 @@ orcaslicer_add_cmake_project(
     # branch moves past it.
     GIT_SHALLOW OFF
     GIT_SUBMODULES 3rdparty/catch 3rdparty/pcre 3rdparty/libwebp
+    PATCH_COMMAND ${_wx_patch_command}
     DEPENDS ${PNG_PKG} ${ZLIB_PKG} ${EXPAT_PKG} ${JPEG_PKG}
     CMAKE_ARGS
         -DwxBUILD_PRECOMP=${_wx_precomp}
