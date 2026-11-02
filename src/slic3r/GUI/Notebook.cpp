@@ -13,6 +13,7 @@
 
 //BBS set font size
 
+#include <wx/access.h>
 #include <wx/bookctrl.h>
 #include <cmath>
 #include <cstddef>
@@ -25,7 +26,9 @@
 #include <wx/defs.h>
 #include <wx/event.h>
 #include <wx/gdicmn.h>
+#include <wx/setup.h>
 #include <wx/sizer.h>
+#include <wx/variant.h>
 #include <wx/window.h>
 
 #include <algorithm>
