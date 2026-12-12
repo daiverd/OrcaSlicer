@@ -52,6 +52,7 @@
 #include <boost/lexical_cast.hpp>
 
 #include "Widgets/CheckBox.hpp"
+#include "Widgets/DecorativePanel.hpp"
 #include "Widgets/Label.hpp"
 
 #include "Printer/PrinterFileSystem.h"
@@ -93,7 +94,7 @@ PartSkipDialog::PartSkipDialog(wxWindow *parent) : DPIDialog(parent, wxID_ANY, _
 
     m_sizer = new wxBoxSizer(wxVERTICAL);
 
-    m_line_top = new wxPanel(this, wxID_ANY, wxDefaultPosition, wxSize(-1, 1), wxTAB_TRAVERSAL);
+    m_line_top = new DecorativePanel(this, wxID_ANY, wxDefaultPosition, wxSize(-1, 1), wxTAB_TRAVERSAL);
     m_line_top->SetMinSize(wxSize(-1, 1));
     m_line_top->SetBackgroundColour(wxColour(0xA6, 0xa9, 0xAA));
     m_sizer->Add(m_line_top, 0, wxEXPAND | wxTOP, FromDIP(0));
@@ -964,7 +965,7 @@ PartSkipConfirmDialog::PartSkipConfirmDialog(wxWindow *parent) : DPIDialog(paren
     wxBoxSizer *m_sizer;
     m_sizer = new wxBoxSizer(wxVERTICAL);
 
-    auto m_line_top = new wxPanel(this, wxID_ANY, wxDefaultPosition, wxSize(-1, 1), wxTAB_TRAVERSAL);
+    auto m_line_top = new DecorativePanel(this, wxID_ANY, wxDefaultPosition, wxSize(-1, 1), wxTAB_TRAVERSAL);
     m_line_top->SetMinSize(wxSize(FromDIP(480), 1));
     m_line_top->SetMaxSize(wxSize(FromDIP(480), 1));
     m_line_top->SetBackgroundColour(wxColour(0xA6, 0xa9, 0xAA));

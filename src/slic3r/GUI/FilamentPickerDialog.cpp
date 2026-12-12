@@ -9,6 +9,7 @@
 #include "MainFrame.hpp"
 #include "EncodedFilament.hpp"
 #include "Widgets/Button.hpp"
+#include "Widgets/DecorativePanel.hpp"
 #include "Widgets/StateColor.hpp"
 #include "Widgets/DialogButtons.hpp"
 #include "wxExtensions.hpp"
@@ -366,7 +367,7 @@ void FilamentPickerDialog::SetupLabelsContent(const FilamentColor &fila_color, c
 wxBoxSizer* FilamentPickerDialog::CreateSeparatorLine()
 {
     wxBoxSizer *line_sizer = new wxBoxSizer(wxHORIZONTAL);
-    wxPanel* separator_line = new wxPanel(this, wxID_ANY, wxDefaultPosition, wxSize(-1, FromDIP(1)));
+    wxPanel* separator_line = new DecorativePanel(this, wxID_ANY, wxDefaultPosition, wxSize(-1, FromDIP(1)));
     separator_line->SetBackgroundColour(wxColour(238,238,238));
     wxStaticText* line_text = new wxStaticText(this, wxID_ANY, _L("Official Filament"), wxDefaultPosition, wxDefaultSize, wxALIGN_CENTER_HORIZONTAL);
     line_text->SetForegroundColour(wxColour(128, 128, 128));

@@ -2,6 +2,7 @@
 #include "HMSPanel.hpp"
 #include "slic3r/GUI/DeviceCore/DevHMS.h"
 #include <boost/log/trivial.hpp>
+#include <slic3r/GUI/Widgets/DecorativePanel.hpp>
 #include <slic3r/GUI/Widgets/SideTools.hpp>
 #include <wx/event.h>
 #include <string>
@@ -69,7 +70,7 @@ HMSNotifyItem::HMSNotifyItem(const std::string& dev_id, wxWindow *parent, DevHMS
 
     m_panel_sizer->Add(m_panel_sizer_inner, 1, wxEXPAND | wxALL, FromDIP(20));
 
-    m_staticline = new wxPanel(m_panel_hms, wxID_DELETE, wxDefaultPosition, wxSize(-1, FromDIP(1)));
+    m_staticline = new DecorativePanel(m_panel_hms, wxID_DELETE, wxDefaultPosition, wxSize(-1, FromDIP(1)));
     m_staticline->SetBackgroundColour(wxColour(238, 238, 238));
 
     m_panel_sizer->Add(m_staticline, 0, wxLEFT | wxRIGHT | wxEXPAND, FromDIP(20));

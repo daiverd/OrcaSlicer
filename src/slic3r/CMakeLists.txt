@@ -617,6 +617,7 @@ set(SLIC3R_GUI_SOURCES
     GUI/Widgets/CheckList.hpp
     GUI/Widgets/ComboBox.cpp
     GUI/Widgets/ComboBox.hpp
+    GUI/Widgets/DecorativePanel.hpp
     GUI/Widgets/DialogButtons.cpp
     GUI/Widgets/DialogButtons.hpp
     GUI/Widgets/DropDown.cpp

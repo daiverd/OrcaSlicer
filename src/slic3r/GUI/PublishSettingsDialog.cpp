@@ -10,6 +10,7 @@
 #include "Widgets/Label.hpp"
 #include "Widgets/Button.hpp"
 #include "Widgets/CheckBox.hpp"
+#include "Widgets/DecorativePanel.hpp"
 #include "Widgets/TextInput.hpp"
 #include "Widgets/DialogButtons.hpp"
 #include "Widgets/StaticLine.hpp"
@@ -796,7 +797,7 @@ PublishSettingsDialog::PublishSettingsDialog(wxWindow* parent,
     footer->Add(links_sizer, 0, wxALIGN_CENTER_VERTICAL);
     footer->AddStretchSpacer();
     footer->Add(dlg_btns, 0, wxALIGN_CENTER_VERTICAL);
-    auto* footer_line = new wxPanel(this, wxID_ANY, wxDefaultPosition, wxSize(-1, 1));
+    auto* footer_line = new DecorativePanel(this, wxID_ANY, wxDefaultPosition, wxSize(-1, 1));
     footer_line->SetBackgroundColour(wxColour("#CECECE"));
     footer_line->SetMinSize(wxSize(-1, 1));
     footer_line->SetMaxSize(wxSize(-1, 1));

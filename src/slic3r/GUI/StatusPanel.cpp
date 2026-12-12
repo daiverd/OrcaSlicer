@@ -3,6 +3,7 @@
 #include "IPrinterAgent.hpp"
 #include "Widgets/Label.hpp"
 #include "Widgets/Button.hpp"
+#include "Widgets/DecorativePanel.hpp"
 #include "Widgets/StepCtrl.hpp"
 #include "Widgets/SideTools.hpp"
 #include "Widgets/WebView.hpp"
@@ -5843,14 +5844,14 @@ wxBoxSizer *ScoreDialog::create_broad_sizer(wxStaticBitmap *bitmap, ImageMsg& cu
 {
     // tb: top and bottom  lr: left and right
     auto m_image_tb_broad = new wxBoxSizer(wxVERTICAL);
-    auto line_top         = new wxPanel(this, wxID_ANY, wxDefaultPosition, wxSize(-1, 1), wxTAB_TRAVERSAL);
+    auto line_top         = new DecorativePanel(this, wxID_ANY, wxDefaultPosition, wxSize(-1, 1), wxTAB_TRAVERSAL);
     line_top->SetBackgroundColour(wxColour(0xA6, 0xa9, 0xAA));
     m_image_tb_broad->Add(line_top, 0, wxEXPAND, 0);
     cur_image_msg.image_broad.push_back(line_top);
     line_top->Hide();
 
     auto m_image_lr_broad = new wxBoxSizer(wxHORIZONTAL);
-    auto line_left        = new wxPanel(this, wxID_ANY, wxDefaultPosition, wxSize(1, -1), wxTAB_TRAVERSAL);
+    auto line_left        = new DecorativePanel(this, wxID_ANY, wxDefaultPosition, wxSize(1, -1), wxTAB_TRAVERSAL);
     line_left->SetBackgroundColour(wxColour(0xA6, 0xa9, 0xAA));
     m_image_lr_broad->Add(line_left, 0, wxEXPAND, 0);
     cur_image_msg.image_broad.push_back(line_left);
@@ -5858,14 +5859,14 @@ wxBoxSizer *ScoreDialog::create_broad_sizer(wxStaticBitmap *bitmap, ImageMsg& cu
 
     m_image_lr_broad->Add(bitmap, 0, wxALL, 5);
 
-    auto line_right = new wxPanel(this, wxID_ANY, wxDefaultPosition, wxSize(1, -1), wxTAB_TRAVERSAL);
+    auto line_right = new DecorativePanel(this, wxID_ANY, wxDefaultPosition, wxSize(1, -1), wxTAB_TRAVERSAL);
     line_right->SetBackgroundColour(wxColour(0xA6, 0xa9, 0xAA));
     m_image_lr_broad->Add(line_right, 0, wxEXPAND, 0);
     m_image_tb_broad->Add(m_image_lr_broad, 0, wxEXPAND, 0);
     cur_image_msg.image_broad.push_back(line_right);
     line_right->Hide();
 
-    auto line_bottom = new wxPanel(this, wxID_ANY, wxDefaultPosition, wxSize(-1, 1), wxTAB_TRAVERSAL);
+    auto line_bottom = new DecorativePanel(this, wxID_ANY, wxDefaultPosition, wxSize(-1, 1), wxTAB_TRAVERSAL);
     line_bottom->SetBackgroundColour(wxColour(0xA6, 0xa9, 0xAA));
     m_image_tb_broad->Add(line_bottom, 0, wxEXPAND, 0);
     cur_image_msg.image_broad.push_back(line_bottom);
@@ -6242,7 +6243,7 @@ wxBoxSizer *ScoreDialog::get_main_sizer(const std::vector<std::pair<wxString, st
     init();
     wxBoxSizer *m_main_sizer = new wxBoxSizer(wxVERTICAL);
     // top line
-    auto m_line_top = new wxPanel(this, wxID_ANY, wxDefaultPosition, wxSize(-1, 1), wxTAB_TRAVERSAL);
+    auto m_line_top = new DecorativePanel(this, wxID_ANY, wxDefaultPosition, wxSize(-1, 1), wxTAB_TRAVERSAL);
     m_line_top->SetBackgroundColour(wxColour(0xA6, 0xa9, 0xAA));
     m_main_sizer->Add(m_line_top, 0, wxEXPAND, 0);
     m_main_sizer->Add(0, 0, 0, wxTOP, FromDIP(32));

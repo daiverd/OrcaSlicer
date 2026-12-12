@@ -4,6 +4,7 @@
 #include <slic3r/GUI/I18N.hpp>
 #include <wx/colour.h>
 #include "slic3r/GUI/Widgets/Button.hpp"
+#include "slic3r/GUI/Widgets/DecorativePanel.hpp"
 #include <wx/dcclient.h>
 #include <wx/dc.h>
 #include <wx/dcgraph.h>
@@ -38,7 +39,7 @@ RecenterDialog::RecenterDialog(wxWindow* parent, wxWindowID id, const wxString& 
     auto* main_sizer = new wxBoxSizer(wxVERTICAL);
     auto* button_sizer = new wxBoxSizer(wxHORIZONTAL);
 
-    wxPanel* m_line_top = new wxPanel(this, wxID_ANY, wxDefaultPosition, wxSize(-1, 1), wxTAB_TRAVERSAL);
+    wxPanel* m_line_top = new DecorativePanel(this, wxID_ANY, wxDefaultPosition, wxSize(-1, 1), wxTAB_TRAVERSAL);
     m_line_top->SetBackgroundColour(wxColour(166, 169, 170));
 
     auto dlg_btns = new DialogButtons(this, {"OK", "Cancel"});

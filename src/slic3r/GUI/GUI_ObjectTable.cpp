@@ -23,6 +23,7 @@
 #include <wx/event.h>
 #include <wx/string.h>
 #include "slic3r/GUI/Widgets/ComboBox.hpp"
+#include "slic3r/GUI/Widgets/DecorativePanel.hpp"
 #include "libslic3r/Model.hpp"
 #include <wx/debug.h>
 #include "slic3r/GUI/wxExtensions.hpp"
@@ -3392,7 +3393,7 @@ ObjectTableDialog::ObjectTableDialog(wxWindow* parent, Plater* platerObj, Model 
     auto m_main_sizer = new wxBoxSizer(wxVERTICAL);
 
     //top line
-    auto m_line_top = new wxPanel(this, wxID_ANY, wxDefaultPosition, wxSize(-1, 2), wxTAB_TRAVERSAL);
+    auto m_line_top = new DecorativePanel(this, wxID_ANY, wxDefaultPosition, wxSize(-1, 2), wxTAB_TRAVERSAL);
     m_line_top->SetBackgroundColour(wxColour(0xA6, 0xa9, 0xAA));
     m_main_sizer->Add(m_line_top, 0, wxEXPAND, 0);
 

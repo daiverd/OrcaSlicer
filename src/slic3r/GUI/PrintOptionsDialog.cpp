@@ -21,6 +21,7 @@
 #include "slic3r/GUI/DeviceManager.hpp"
 #include <wx/sizer.h>
 #include "slic3r/GUI/Widgets/Button.hpp"
+#include "slic3r/GUI/Widgets/DecorativePanel.hpp"
 #include "libslic3r/CommonDefs.hpp"
 #include "slic3r/GUI/DeviceCore/DevDefs.h"
 #include <wx/utils.h>
@@ -1489,7 +1490,7 @@ PrinterPartsDialog::PrinterPartsDialog(wxWindow* parent)
     multiple_panel->SetBackgroundColour(*wxWHITE);
 
     /*single nozzle*/
-    auto single_line = new wxPanel(single_panel, wxID_ANY, wxDefaultPosition, wxSize(-1, 1), wxTAB_TRAVERSAL);
+    auto single_line = new DecorativePanel(single_panel, wxID_ANY, wxDefaultPosition, wxSize(-1, 1), wxTAB_TRAVERSAL);
     single_line->SetBackgroundColour(wxColour("#A6A9AA"));
 
     //nozzle type
@@ -1582,7 +1583,7 @@ PrinterPartsDialog::PrinterPartsDialog(wxWindow* parent)
     single_panel->Fit();
 
     /*multiple nozzle*/
-    auto multi_line = new wxPanel(multiple_panel, wxID_ANY, wxDefaultPosition, wxSize(-1, 1), wxTAB_TRAVERSAL);
+    auto multi_line = new DecorativePanel(multiple_panel, wxID_ANY, wxDefaultPosition, wxSize(-1, 1), wxTAB_TRAVERSAL);
     multi_line->SetBackgroundColour(wxColour("#A6A9AA"));
 
     /*left*/

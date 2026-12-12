@@ -10,6 +10,7 @@
 #include <wx/string.h>
 #include <wx/anybutton.h>
 #include <wx/event.h>
+#include "slic3r/GUI/Widgets/DecorativePanel.hpp"
 #include "slic3r/GUI/Widgets/WebView.hpp"
 #include <wx/log.h>
 #include <wx/webview.h>
@@ -37,7 +38,7 @@ namespace GUI {
 
         wxBoxSizer* m_sizer_main = new wxBoxSizer(wxVERTICAL);
 
-        auto m_line_top = new wxPanel(this, wxID_ANY, wxDefaultPosition, wxSize(-1, 1), wxTAB_TRAVERSAL);
+        auto m_line_top = new DecorativePanel(this, wxID_ANY, wxDefaultPosition, wxSize(-1, 1), wxTAB_TRAVERSAL);
         m_line_top->SetBackgroundColour(wxColour(166, 169, 170));
         m_sizer_main->Add(m_line_top, 0, wxEXPAND, 0);
 

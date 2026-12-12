@@ -8,6 +8,7 @@
 #include "GUI_Preview.hpp"
 #include "MainFrame.hpp"
 #include "format.hpp"
+#include "Widgets/DecorativePanel.hpp"
 #include "Widgets/ProgressDialog.hpp"
 #include "ReleaseNote.hpp"
 #include "Widgets/RoundedRectangle.hpp"
@@ -287,7 +288,7 @@ SendToPrinterDialog::SendToPrinterDialog(Plater *plater)
     m_sizer_main = new wxBoxSizer(wxVERTICAL);
 
     m_sizer_main->SetMinSize(wxSize(0, -1));
-    m_line_top = new wxPanel(this, wxID_ANY, wxDefaultPosition, wxSize(-1, 1), wxTAB_TRAVERSAL);
+    m_line_top = new DecorativePanel(this, wxID_ANY, wxDefaultPosition, wxSize(-1, 1), wxTAB_TRAVERSAL);
     m_line_top->SetBackgroundColour(wxColour(166, 169, 170));
 
     m_scrollable_region       = new wxPanel(this, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxTAB_TRAVERSAL);
@@ -322,7 +323,7 @@ SendToPrinterDialog::SendToPrinterDialog(Plater *plater)
     m_sizer_basic_time->Add(m_stext_weight, 0, wxALL, FromDIP(5));
     m_sizer_basic->Add(m_sizer_basic_time, 0, wxALIGN_CENTER, 0);
 
-    m_line_materia = new wxPanel(this, wxID_ANY, wxDefaultPosition, wxSize(-1, 1), wxTAB_TRAVERSAL);
+    m_line_materia = new DecorativePanel(this, wxID_ANY, wxDefaultPosition, wxSize(-1, 1), wxTAB_TRAVERSAL);
     m_line_materia->SetForegroundColour(wxColour(238, 238, 238));
     m_line_materia->SetBackgroundColour(wxColour(238, 238, 238));
 
@@ -382,7 +383,7 @@ SendToPrinterDialog::SendToPrinterDialog(Plater *plater)
     m_connecting_panel->Hide();
 
     // line schedule
-    m_line_schedule = new wxPanel(this, wxID_ANY, wxDefaultPosition, wxSize(-1, 1));
+    m_line_schedule = new DecorativePanel(this, wxID_ANY, wxDefaultPosition, wxSize(-1, 1));
     m_line_schedule->SetBackgroundColour(wxColour(238, 238, 238));
     m_simplebook   = new wxSimplebook(this, wxID_ANY, wxDefaultPosition, SELECT_MACHINE_DIALOG_SIMBOOK_SIZE, 0);
 

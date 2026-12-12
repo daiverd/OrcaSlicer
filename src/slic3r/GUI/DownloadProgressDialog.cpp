@@ -33,6 +33,7 @@
 #include "Jobs/BoostThreadWorker.hpp"
 #include "Jobs/PlaterWorker.hpp"
 
+#include "Widgets/DecorativePanel.hpp"
 #include "Widgets/HyperLink.hpp" // ORCA
 #include "libslic3r/AppConfig.hpp"
 
@@ -52,7 +53,7 @@ DownloadProgressDialog::DownloadProgressDialog(wxString title)
 
     SetBackgroundColour(*wxWHITE);
     wxBoxSizer *m_sizer_main = new wxBoxSizer(wxVERTICAL);
-    auto        m_line_top   = new wxPanel(this, wxID_ANY, wxDefaultPosition, wxSize(-1, 1));
+    auto        m_line_top   = new DecorativePanel(this, wxID_ANY, wxDefaultPosition, wxSize(-1, 1));
     m_line_top->SetBackgroundColour(wxColour(166, 169, 170));
     m_sizer_main->Add(m_line_top, 0, wxEXPAND, 0);
 
