@@ -304,7 +304,10 @@ UpdateVersionDialog::UpdateVersionDialog(wxWindow *parent)
     SetBackgroundColour(*wxWHITE);
 
     wxBoxSizer *m_sizer_main = new wxBoxSizer(wxVERTICAL);
-    auto        m_line_top   = new wxPanel(this, wxID_ANY, wxDefaultPosition, wxSize(-1, 1));
+    // ORCA: a bare wxWindow, not a wxPanel, so DisableFocusFromKeyboard() takes effect and the
+    // decorative rule is not an unnamed Tab stop (see the sidebar separators in Plater.cpp).
+    auto        m_line_top   = new wxWindow(this, wxID_ANY, wxDefaultPosition, wxSize(-1, 1));
+    m_line_top->DisableFocusFromKeyboard();
     m_line_top->SetBackgroundColour(wxColour(166, 169, 170));
 
     wxBoxSizer *m_sizer_top  = new wxBoxSizer(wxHORIZONTAL);
@@ -383,14 +386,19 @@ UpdateVersionDialog::UpdateVersionDialog(wxWindow *parent)
         EndModal(wxID_NO);
     });
 
+    const wxString stable_only_text = _L("Check for stable updates only");
     m_cb_stable_only = new CheckBox(this);
+    // ORCA: the label is the separate text beside the checkbox; name the checkbox after it.
+    m_cb_stable_only->SetName(stable_only_text);
+    // ORCA: Tab in visual order, the checkbox sits left of the buttons.
+    m_cb_stable_only->MoveBeforeInTabOrder(m_button_download);
     m_cb_stable_only->SetValue(wxGetApp().app_config->get_bool("check_stable_update_only"));
     m_cb_stable_only->Bind(wxEVT_TOGGLEBUTTON, [this](wxCommandEvent& e) {
         wxGetApp().app_config->set_bool("check_stable_update_only", m_cb_stable_only->GetValue());
         e.Skip();
     });
 
-    auto stable_only_label = new Label(this, _L("Check for stable updates only"));
+    auto stable_only_label = new Label(this, stable_only_text);
     stable_only_label->SetFont(Label::Body_12);
 
     m_button_cancel = new Button(this, _L("Cancel"));
@@ -430,6 +438,9 @@ UpdateVersionDialog::UpdateVersionDialog(wxWindow *parent)
 
     Centre(wxBOTH);
     wxGetApp().UpdateDlgDarkUI(this);
+
+    // ORCA: start on the main action, not on the first Tab stop (the release notes page).
+    m_button_download->SetFocus();
 }
 
 UpdateVersionDialog::~UpdateVersionDialog() {}
