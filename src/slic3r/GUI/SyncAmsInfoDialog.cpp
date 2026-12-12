@@ -60,6 +60,7 @@
 #include <wx/wxcrt.h>
 #include "Widgets/Label.hpp"
 #include "Widgets/CheckBox.hpp"
+#include "Widgets/DecorativePanel.hpp"
 #include "Widgets/DialogButtons.hpp"
 #include "CapsuleButton.hpp"
 #include "PrePrintChecker.hpp"
@@ -758,7 +759,7 @@ SyncAmsInfoDialog::SyncAmsInfoDialog(wxWindow *parent, SyncInfo &info) :
     m_scrolledWindow->EnableScrolling(false,true);
     m_sizer_main = new wxBoxSizer(wxVERTICAL);
 
-    m_line_top = new wxPanel(m_scrolledWindow, wxID_ANY, wxDefaultPosition, wxSize(-1, 1), wxTAB_TRAVERSAL);
+    m_line_top = new DecorativePanel(m_scrolledWindow, wxID_ANY, wxDefaultPosition, wxSize(-1, 1), wxTAB_TRAVERSAL);
     m_line_top->SetBackgroundColour(wxColour(166, 169, 170));
     m_sizer_main->Add(m_line_top, 0, wxEXPAND, 0);
     //m_sizer_main->Add(0, 0, 0, wxTOP, FromDIP(11));

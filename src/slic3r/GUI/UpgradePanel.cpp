@@ -1,5 +1,6 @@
 #include "UpgradePanel.hpp"
 #include "slic3r/GUI/Widgets/Button.hpp"
+#include "slic3r/GUI/Widgets/DecorativePanel.hpp"
 #include "slic3r/GUI/Widgets/ProgressBar.hpp"
 #include <exception>
 #include <boost/log/trivial.hpp>
@@ -292,7 +293,7 @@ MachineInfoPanel::MachineInfoPanel(wxWindow* parent, wxWindowID id, const wxPoin
     m_staticText_release_note->Wrap(-1);
     m_staticText_release_note->SetForegroundColour(wxColour(0x1F,0x8E,0xEA));
 
-    auto line_release_note = new wxPanel(this, wxID_ANY, wxDefaultPosition, wxSize(-1, 1), wxTAB_TRAVERSAL);
+    auto line_release_note = new DecorativePanel(this, wxID_ANY, wxDefaultPosition, wxSize(-1, 1), wxTAB_TRAVERSAL);
     line_release_note->SetBackgroundColour(wxColour(0x1F, 0x8E, 0xEA));
 
     sizer_release_note->Add(m_staticText_release_note, 0, wxALL, 0);

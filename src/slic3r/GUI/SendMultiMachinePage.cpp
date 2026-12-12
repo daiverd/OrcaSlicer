@@ -72,6 +72,7 @@
 #include "slic3r/GUI/Jobs/SendJob.hpp"
 #include "slic3r/GUI/Plater.hpp"
 #include "slic3r/GUI/Widgets/CheckBox.hpp"
+#include "slic3r/GUI/Widgets/DecorativePanel.hpp"
 #include "slic3r/GUI/wxExtensions.hpp"
 #include <boost/filesystem.hpp>
 #include <wx/dcgraph.h>
@@ -339,7 +340,7 @@ SendMultiMachinePage::SendMultiMachinePage(Plater* plater)
 
     wxBoxSizer* main_sizer = new wxBoxSizer(wxVERTICAL);
 
-    auto line_top = new wxPanel(this, wxID_ANY, wxDefaultPosition, wxSize(-1, 1), wxTAB_TRAVERSAL);
+    auto line_top = new DecorativePanel(this, wxID_ANY, wxDefaultPosition, wxSize(-1, 1), wxTAB_TRAVERSAL);
     line_top->SetBackgroundColour(wxColour(166, 169, 170));
     main_sizer->Add(line_top, 0, wxEXPAND, 0);
     main_sizer->AddSpacer(FromDIP(10));
@@ -888,7 +889,7 @@ wxBoxSizer* SendMultiMachinePage::create_item_title(wxString title, wxWindow* pa
     m_title->Wrap(-1);
     m_title->SetToolTip(tooltip);
 
-    auto m_line = new wxPanel(parent, wxID_ANY, wxDefaultPosition, wxSize(-1, 1), wxTAB_TRAVERSAL);
+    auto m_line = new DecorativePanel(parent, wxID_ANY, wxDefaultPosition, wxSize(-1, 1), wxTAB_TRAVERSAL);
     m_line->SetBackgroundColour(SEND_DESIGN_GRAY400_COLOR);
 
     m_sizer_title->Add(m_title, 0, wxALIGN_CENTER | wxALL, 3);

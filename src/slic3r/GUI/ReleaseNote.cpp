@@ -24,6 +24,7 @@
 #include <boost/log/trivial.hpp>
 #include "slic3r/GUI/Widgets/HyperLink.hpp"
 #include "slic3r/GUI/Widgets/CheckBox.hpp"
+#include "slic3r/GUI/Widgets/DecorativePanel.hpp"
 #include <sstream>
 #include <ios>
 #include <iomanip>
@@ -100,7 +101,7 @@ ReleaseNoteDialog::ReleaseNoteDialog(Plater *plater /*= nullptr*/)
 {
     SetBackgroundColour(*wxWHITE);
     wxBoxSizer *m_sizer_main = new wxBoxSizer(wxVERTICAL);
-    auto        m_line_top   = new wxPanel(this, wxID_ANY, wxDefaultPosition, wxSize(-1, 1));
+    auto        m_line_top   = new DecorativePanel(this, wxID_ANY, wxDefaultPosition, wxSize(-1, 1));
     m_line_top->SetBackgroundColour(wxColour(166, 169, 170));
     m_sizer_main->Add(m_line_top, 0, wxEXPAND, 0);
     m_sizer_main->Add(0, 0, 0, wxTOP, FromDIP(30));
@@ -167,7 +168,7 @@ UpdatePluginDialog::UpdatePluginDialog(wxWindow* parent /*= nullptr*/)
 {
     SetBackgroundColour(*wxWHITE);
     wxBoxSizer* m_sizer_main = new wxBoxSizer(wxVERTICAL);
-    auto        m_line_top = new wxPanel(this, wxID_ANY, wxDefaultPosition, wxSize(-1, 1));
+    auto        m_line_top = new DecorativePanel(this, wxID_ANY, wxDefaultPosition, wxSize(-1, 1));
     m_line_top->SetBackgroundColour(wxColour(166, 169, 170));
     m_sizer_main->Add(m_line_top, 0, wxEXPAND, 0);
     m_sizer_main->Add(0, 0, 0, wxTOP, FromDIP(30));
@@ -301,10 +302,7 @@ UpdateVersionDialog::UpdateVersionDialog(wxWindow *parent)
     SetBackgroundColour(*wxWHITE);
 
     wxBoxSizer *m_sizer_main = new wxBoxSizer(wxVERTICAL);
-    // ORCA: a bare wxWindow, not a wxPanel, so DisableFocusFromKeyboard() takes effect and the
-    // decorative rule is not an unnamed Tab stop (see the sidebar separators in Plater.cpp).
-    auto        m_line_top   = new wxWindow(this, wxID_ANY, wxDefaultPosition, wxSize(-1, 1));
-    m_line_top->DisableFocusFromKeyboard();
+    auto        m_line_top   = new DecorativePanel(this, wxID_ANY, wxDefaultPosition, wxSize(-1, 1));
     m_line_top->SetBackgroundColour(wxColour(166, 169, 170));
 
     wxBoxSizer *m_sizer_top  = new wxBoxSizer(wxHORIZONTAL);
@@ -1452,7 +1450,7 @@ InputIpAddressDialog::InputIpAddressDialog(wxWindow *parent)
     wxBoxSizer *m_sizer_body       = new wxBoxSizer(wxVERTICAL);
     wxBoxSizer *m_sizer_main = new wxBoxSizer(wxVERTICAL);
     wxBoxSizer *m_sizer_msg        = new wxBoxSizer(wxHORIZONTAL);
-    auto        m_line_top         = new wxPanel(this, wxID_ANY, wxDefaultPosition, wxSize(-1, 1));
+    auto        m_line_top         = new DecorativePanel(this, wxID_ANY, wxDefaultPosition, wxSize(-1, 1));
     m_line_top->SetBackgroundColour(wxColour(166, 169, 170));
 
     comfirm_before_check_text = _L("Try the following methods to update the connection parameters and reconnect to the printer.");

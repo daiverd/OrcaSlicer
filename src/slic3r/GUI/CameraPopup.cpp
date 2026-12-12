@@ -1,6 +1,7 @@
 #include "CameraPopup.hpp"
 
 #include "I18N.hpp"
+#include "Widgets/DecorativePanel.hpp"
 #include "Widgets/Label.hpp"
 #include "libslic3r/Utils.hpp"
 #include <wx/object.h>
@@ -131,7 +132,7 @@ CameraPopup::CameraPopup(wxWindow *parent)
     auto text_size = vcamera_guide_link->GetTextExtent(text);
     vcamera_guide_link->Bind(wxEVT_LEFT_DOWN, [url](wxMouseEvent& e) {wxLaunchDefaultBrowser(url); });
 
-    link_underline = new wxPanel(m_panel, wxID_ANY, wxDefaultPosition, wxSize(-1, 1), wxTAB_TRAVERSAL);
+    link_underline = new DecorativePanel(m_panel, wxID_ANY, wxDefaultPosition, wxSize(-1, 1), wxTAB_TRAVERSAL);
     link_underline->SetBackgroundColour(wxColour(0x1F, 0x8E, 0xEA));
     link_underline->SetSize(wxSize(text_size.x, 1));
     link_underline->SetMinSize(wxSize(text_size.x, 1));

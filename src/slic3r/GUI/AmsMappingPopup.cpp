@@ -8,6 +8,7 @@
 #include "DeviceCore/DevConfigUtil.h"
 #include "GUI_Preview.hpp"
 #include "MainFrame.hpp"
+#include "Widgets/DecorativePanel.hpp"
 #include "Widgets/ProgressDialog.hpp"
 #include <wx/event.h>
 #include <wx/colour.h>
@@ -977,7 +978,7 @@ AmsMapingPopup::AmsMapingPopup(wxWindow *parent, bool use_in_sync_dialog) :
 
      m_sizer_ams_v = new wxBoxSizer(wxVERTICAL);
 
-     m_split_line_panel = new wxPanel(m_scrolled_window, wxID_ANY, wxDefaultPosition, wxSize(FromDIP(1), -1));
+     m_split_line_panel = new DecorativePanel(m_scrolled_window, wxID_ANY, wxDefaultPosition, wxSize(FromDIP(1), -1));
      m_split_line_panel->SetBackgroundColour(*wxWHITE);
      m_split_line_panel->Bind(wxEVT_PAINT, [this](wxPaintEvent& evt) {
          wxPaintDC dc(m_split_line_panel);
@@ -2132,7 +2133,7 @@ void AmsReplaceMaterialDialog::create()
     SetIcon(wxIcon(encode_path(icon_path.c_str()), wxBITMAP_TYPE_ICO));
 
     m_main_sizer = new wxBoxSizer(wxVERTICAL);
-    auto m_top_line = new wxPanel(this, wxID_ANY, wxDefaultPosition, wxSize(-1, 1), wxTAB_TRAVERSAL);
+    auto m_top_line = new DecorativePanel(this, wxID_ANY, wxDefaultPosition, wxSize(-1, 1), wxTAB_TRAVERSAL);
     m_top_line->SetBackgroundColour(wxColour(166, 169, 170));
     m_main_sizer->Add(m_top_line, 0, wxEXPAND, 0);
 

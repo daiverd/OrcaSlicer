@@ -16,6 +16,7 @@
 #include <variant>
 #include <wx/weakref.h>
 #include "ColorDecomposeSupport.hpp"
+#include "Widgets/DecorativePanel.hpp"
 #include "Widgets/StateColor.hpp"
 #include "Widgets/StaticLine.hpp"
 #include "libslic3r/ColorDecomposeRecipe.hpp"
@@ -1910,7 +1911,7 @@ void TextureImportDialog::build_ui()
 
     wxBoxSizer* root_sizer = new wxBoxSizer(wxVERTICAL);
 
-    auto line_top = new wxPanel(this, wxID_ANY, wxDefaultPosition, wxSize(-1, 1));
+    auto line_top = new DecorativePanel(this, wxID_ANY, wxDefaultPosition, wxSize(-1, 1));
     line_top->SetBackgroundColour(texture_import_separator_colour());
     root_sizer->Add(line_top, 0, wxEXPAND);
 
