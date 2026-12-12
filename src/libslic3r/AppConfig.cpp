@@ -58,7 +58,8 @@ using namespace nlohmann;
 
 namespace Slic3r {
 
-static const std::string VERSION_CHECK_URL = "https://check-version.orcaslicer.com/latest";
+// ORCA: the accessibility preview checks for new previews on the fork's GitHub releases.
+static const std::string VERSION_CHECK_URL = "https://api.github.com/repos/daiverd/OrcaSlicer/releases";
 static const std::string PROFILE_UPDATE_URL = "https://check-version.orcaslicer.com/profile";
 
 constexpr const char* CONFIG_ORCA_UPDATER_URL = "orca_updater_url";

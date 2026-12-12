@@ -10,6 +10,8 @@ Get the build for your system from the [2.5.4-a11y.1 release][release]. The buil
 
 The preview uses the same settings folder as a normal OrcaSlicer install, so your printers and profiles carry over. Back that folder up first: in OrcaSlicer, Help > Show Configuration Folder opens it.
 
+The preview's update check looks for new previews on this fork's releases, not for OrcaSlicer releases.
+
 This is for testing, not for production printing.
 
 ## What it is

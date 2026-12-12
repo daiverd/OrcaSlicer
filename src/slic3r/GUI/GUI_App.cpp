@@ -6651,7 +6651,10 @@ void GUI_App::check_new_version_sf(bool show_tips, int by_user)
         detect_updater_os_info()
     };
 
-    const std::string query_string = build_updater_query(query);
+    // ORCA: the install id and system details are for OrcaSlicer's own update server only,
+    // never for another source such as the GitHub releases API.
+    const bool orca_server = boost::starts_with(version_check_url, "https://check-version.orcaslicer.com/");
+    const std::string query_string = orca_server ? build_updater_query(query) : std::string();
     if (!query_string.empty()) {
         const bool has_query = version_check_url.find('?') != std::string::npos;
         if (!has_query)
